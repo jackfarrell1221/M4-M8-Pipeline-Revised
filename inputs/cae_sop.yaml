@@ -1,0 +1,63 @@
+# CAE Standard Operating Procedure (SOP) for Seat Riser Bracket (SRB-REQ-001)
+mesh:
+  strategy: "3d_solid_second_order"   # options: 3d_solid_second_order (C3D10) | midsurface_shell (S8R)
+  calculix_element_type: "C3D10"
+  global_size_mm:
+    coarse_m5: 4.0
+    detailed_m8: 2.0
+  local_refinement:
+    hole_perimeter_min_elements: 16
+    fillet_min_elements_across_arc: 3
+    min_elements_through_thickness: 2
+  quality_limits:
+    min_jacobian_ratio: 0.2
+    max_aspect_ratio: 10.0
+
+material_model:
+  E_MPa: 210000.0
+  nu: 0.3
+  density_tonne_mm3: 7.85e-9
+  yield_MPa: 355.0                    # SRB-MAT-002 / A19
+  thickness_assumption: "min_tolerance"  # SRB-MAT-008
+  plastic_curve_source: "pending_coupon_test" # SRB-MAT-003
+  plastic_curve_validated: false
+  plastic_curve_true_stress_MPa_plastic_strain: []
+
+# DVP-04-WORK. Record approved engineering sources before building the assembly.
+# Minimum thickness comes from the selected sheet specification, not the nominal range.
+working_load_verification:
+  thickness:
+    nominal_mm: 2.8  # Current C5 selection. Recheck this basis after changing concepts.
+    minimum_mm: null
+    tolerance_reference: null
+  material:
+    coupon_report: null
+    material_lot_and_orientation: null
+    reviewed_by: null
+  floor_joint:
+    drawing_reference: null
+    preload_N: null
+    preload_reference: null
+  track_joint:
+    drawing_reference: null
+    preload_N: null
+    preload_reference: null
+    weld_attachment_reference: null
+  fixture:
+    assembly_reference: null
+    contact_and_support_reference: null
+    measurement_reference: null
+
+connections:
+  floor_bolt:
+    type: "kinematic_coupling_to_grounded_ref_node"
+    hole_tag: "floor_mount_hole"
+    preload_N_note: "50 +- 5 N.m M10x1.25 10.9 (SRB-INT-006)"
+  track_bolt_and_weld_nut:
+    type: "rigid_spider_with_beam_connector"
+    hole_tag: "track_mount_hole"
+    check_joint_capacity_factor: 1.3  # SRB-SAF-005: joint capacity >= 1.3x bracket collapse load
+
+safety_factors:
+  strength_analysis_margin: 1.2       # SRB-SAF-007: predicted capacity >= 1.2x governing load
+

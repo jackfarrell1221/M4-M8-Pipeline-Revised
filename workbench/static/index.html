@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>VAIPER Workbench</title>
+  <link rel="stylesheet" href="/static/workbench.css">
+</head>
+<body>
+  <main id="workbench" aria-label="VAIPER seat bracket workbench">
+    <header class="wb-header">
+      <div class="wb-status"><h1>VAIPER <span>Workbench</span></h1><span id="run-status" role="status">Connecting</span></div>
+      <nav class="wb-tools" aria-label="Workbench panels">
+        <button id="design-toggle" aria-expanded="false" aria-controls="design-pane">Design</button>
+        <button id="physics-toggle" aria-expanded="false" aria-controls="design-pane">Physics</button>
+        <button id="chat-toggle" aria-expanded="false" aria-controls="chat">Assistant</button>
+      </nav>
+      <div class="wb-run-controls">
+        <label for="run-select" class="sr-only">Choose a run</label><select id="run-select"></select>
+        <label for="run-mode" class="sr-only">Run mode</label><select id="run-mode"><option value="demo">Demo run</option><option value="gated">Engineer gates</option></select>
+        <button class="wb-solve" id="run-new">Run M4–M8</button>
+      </div>
+    </header>
+    <div class="wb-notice" id="message" role="status" hidden></div>
+    <div id="workspace">
+      <section class="wb-preview" aria-labelledby="preview-title">
+        <header class="wb-preview-head"><h2 id="preview-title">Bracket preview</h2><span id="viewport-label"></span></header>
+        <div class="wb-preview-tools" aria-label="Preview controls">
+          <button data-display="cad" aria-pressed="true">Model</button><button data-display="topology" aria-pressed="false">Load path</button>
+          <details id="camera-menu" class="wb-camera">
+            <summary>Camera</summary>
+            <div class="wb-views" aria-label="Camera views">
+              <button id="fit">Fit bracket</button>
+              <button data-view="front" aria-pressed="false">Front</button><button data-view="back" aria-pressed="false">Back</button>
+              <button data-view="left" aria-pressed="false">Left</button><button data-view="right" aria-pressed="false">Right</button>
+              <button data-view="top" aria-pressed="false">Top</button><button data-view="bottom" aria-pressed="false">Bottom</button>
+              <button data-view="iso" aria-pressed="true">Isometric</button>
+            </div>
+          </details>
+          <button id="wireframe" aria-pressed="false">Wireframe</button>
+          <button id="register" title="Save an outline of the current shape for comparison">Register outline</button>
+        </div>
+        <div id="cad-stage">
+          <div id="cad-canvas"></div>
+          <div class="view-empty" id="cad-message" role="status"></div>
+          <div id="topology-view" hidden></div>
+        </div>
+        <span id="feature-caption" class="wb-feature" role="status" hidden></span>
+      </section>
+      <aside class="wb-sliders" aria-labelledby="dimensions-title">
+        <h2 id="dimensions-title">Dimensions</h2>
+        <div id="core-panel"></div>
+      </aside>
+      <aside class="wb-panel" aria-labelledby="results-title">
+        <h2 id="results-title">Bracket results</h2>
+        <div id="concept-metrics"></div>
+        <div id="inspector"></div>
+      </aside>
+    </div>
+
+    <section class="wb-drawer" id="design-pane" aria-labelledby="stage-title" hidden>
+      <header class="wb-drawer-head">
+        <h2 id="stage-title" tabindex="-1">Design</h2>
+        <button id="design-close" aria-label="Close pipeline panel">Close</button>
+      </header>
+      <div class="wb-drawer-tools">
+        <nav id="stage-nav" aria-label="Pipeline stages"></nav>
+      </div>
+      <div class="wb-drawer-body">
+        <section id="stage-content" aria-labelledby="stage-title"></section>
+        <div id="stage-review"></div>
+      </div>
+    </section>
+
+    <section class="wb-chat" id="chat" aria-label="VAIPER assistant" hidden>
+      <header class="wb-drawer-head"><h2>Assistant</h2><span id="chat-provider"></span><button id="chat-close" aria-label="Close assistant">Close</button></header>
+      <div id="chat-trace" class="wb-agent" role="status" hidden></div>
+      <div class="wb-chat-log" id="chat-log" role="log" aria-label="Conversation" aria-live="polite"></div>
+      <form class="wb-chat-row" id="chat-form">
+        <textarea class="wb-chat-input" id="chat-input" placeholder="Ask about this run or request a dimension change" aria-label="Ask about the bracket" rows="2" required maxlength="1500"></textarea>
+        <button class="wb-chat-send" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/static/workbench.js"></script>
+</body>
+</html>
